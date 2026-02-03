@@ -80,7 +80,7 @@ class BookingController extends Controller
             ]);
         }
 
-        \App\Models\Appointment::create([
+        $appointment = \App\Models\Appointment::create([
             'service_id' => $data['service_id'],
             'client_name' => $data['client_name'],
             'client_email' => $data['client_email'],
@@ -90,16 +90,8 @@ class BookingController extends Controller
             'status' => 'scheduled',
         ]);
 
-        $calendarUrl = 'https://calendar.google.com/calendar/render?'.http_build_query([
-            'action' => 'TEMPLATE',
-            'text' => 'Cita - '.$service->name,
-            'details' => 'Cita reservada en '.config('app.name')."\n"
-                .'Cliente: '.$data['client_name']."\n"
-                .'Telefono: '.$data['client_phone']."\n"
-                .'Correo: '.$data['client_email'],
-            'dates' => $startsAt->format('Ymd\THis').'/'.$endsAt->format('Ymd\THis'),
-            'ctz' => config('app.timezone'),
-        ], '', '&', PHP_QUERY_RFC3986);
+        $appointment->setRelation('service', $service);
+        $calendarUrl = $appointment->calendarUrl();
 
         return redirect()
             ->route('booking.index')

@@ -22,6 +22,7 @@ class AppointmentController extends Controller
         return view('admin.appointments.index', [
             'appointments' => $appointments,
             'title' => 'Próximas',
+            'showCalendarButton' => true,
         ]);
     }
 
@@ -37,6 +38,7 @@ class AppointmentController extends Controller
         return view('admin.appointments.index', [
             'appointments' => $appointments,
             'title' => 'Actuales',
+            'showCalendarButton' => false,
         ]);
     }
 
@@ -53,6 +55,7 @@ class AppointmentController extends Controller
         return view('admin.appointments.index', [
             'appointments' => $appointments,
             'title' => 'Pasadas',
+            'showCalendarButton' => false,
         ]);
     }
 

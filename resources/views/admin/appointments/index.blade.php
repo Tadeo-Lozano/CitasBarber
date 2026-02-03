@@ -44,6 +44,11 @@
 
                             <div class="flex flex-col gap-3 sm:min-w-[220px]">
                                 @if ($appointment->status === 'scheduled')
+                                    @if (!empty($showCalendarButton))
+                                        <a href="{{ $appointment->calendarUrl() }}" target="_blank" rel="noopener" class="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100">
+                                            Agregar a Google Calendar
+                                        </a>
+                                    @endif
                                     <div class="flex flex-wrap gap-2">
                                         <form method="POST" action="{{ route('admin.appointments.cancel', $appointment) }}" onsubmit="return confirm('Confirmar cancelacion de la cita?');">
                                             @csrf
