@@ -59,9 +59,15 @@
                                     <form method="POST" action="{{ route('admin.appointments.reschedule', $appointment) }}" class="grid gap-2">
                                         @csrf
                                         @method('PATCH')
-                                        <div class="grid grid-cols-2 gap-2">
-                                            <input type="date" name="date" class="rounded-xl border-slate-300 px-2 py-1 text-xs" required>
-                                            <input type="time" name="time" class="rounded-xl border-slate-300 px-2 py-1 text-xs" required>
+                                        <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                                            <div>
+                                                <label class="text-xs text-slate-500">Fecha</label>
+                                                <input type="date" name="date" value="{{ $appointment->starts_at->format('Y-m-d') }}" class="mt-1 w-full rounded-xl border-slate-300 px-2 py-2 text-sm" required>
+                                            </div>
+                                            <div>
+                                                <label class="text-xs text-slate-500">Hora</label>
+                                                <input type="time" name="time" value="{{ $appointment->starts_at->format('H:i') }}" class="mt-1 w-full rounded-xl border-slate-300 px-2 py-2 text-sm" required>
+                                            </div>
                                         </div>
                                         <button class="rounded-full border border-slate-200 px-3 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100">Reprogramar</button>
                                     </form>

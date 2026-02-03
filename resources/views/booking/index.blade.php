@@ -21,6 +21,13 @@
                         {{ session('status') }}
                     </div>
                 @endif
+                @if (session('calendar_url'))
+                    <div class="mt-3 flex flex-wrap gap-2">
+                        <a href="{{ session('calendar_url') }}" target="_blank" rel="noopener" class="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100">
+                            Agregar a Google Calendar
+                        </a>
+                    </div>
+                @endif
 
             <form method="POST" action="{{ route('booking.store') }}" class="mt-6 grid gap-5">
                     @csrf

@@ -90,9 +90,21 @@ class BookingController extends Controller
             'status' => 'scheduled',
         ]);
 
+        $calendarUrl = 'https://calendar.google.com/calendar/render?'.http_build_query([
+            'action' => 'TEMPLATE',
+            'text' => 'Cita - '.$service->name,
+            'details' => 'Cita reservada en '.config('app.name')."\n"
+                .'Cliente: '.$data['client_name']."\n"
+                .'Telefono: '.$data['client_phone']."\n"
+                .'Correo: '.$data['client_email'],
+            'dates' => $startsAt->format('Ymd\THis').'/'.$endsAt->format('Ymd\THis'),
+            'ctz' => config('app.timezone'),
+        ], '', '&', PHP_QUERY_RFC3986);
+
         return redirect()
             ->route('booking.index')
-            ->with('status', 'Tu cita fue registrada correctamente.');
+            ->with('status', 'Tu cita fue registrada correctamente.')
+            ->with('calendar_url', $calendarUrl);
     }
 
 }
