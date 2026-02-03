@@ -1,0 +1,16 @@
+.git
+.gitignore
+.github
+.env
+.env.*
+node_modules
+vendor
+storage/logs
+storage/framework/cache
+storage/framework/sessions
+storage/framework/views
+storage/framework/testing
+tests
+*.log
+npm-debug.log
+README.md
